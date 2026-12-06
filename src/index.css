@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --brand-navy: #0f2942;
+    --brand-blue: #1d63ed;
+    --brand-sky: #2563eb;
+    --brand-emerald: #059669;
+    --brand-amber: #ea580c;
+
+    --bg-canvas: #ffffff;
+    --bg-surface: #f8fafc;
+    --bg-elevated: #ffffff;
+    --text-ink: #0f172a;
+    --text-body: #1e293b;
+    --text-muted: #64748b;
+    --border-subtle: #e2e8f0;
+  }
+
+  .dark {
+    --bg-canvas: #0b1120;
+    --bg-surface: #111827;
+    --bg-elevated: #172033;
+    --text-ink: #f8fafc;
+    --text-body: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-subtle: #1e293b;
+  }
+
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-body);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    margin: 0;
+  }
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #0f2942 0%, #1d63ed 60%, #0ea5e9 100%);
+}
+
+.brand-gradient-soft {
+  background: linear-gradient(135deg, rgba(15, 41, 66, 0.08) 0%, rgba(29, 99, 237, 0.1) 60%, rgba(14, 165, 233, 0.08) 100%);
+}
+
+.dark .brand-gradient-soft {
+  background: linear-gradient(135deg, rgba(29, 99, 237, 0.22) 0%, rgba(14, 165, 233, 0.16) 60%, rgba(5, 150, 105, 0.14) 100%);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #0f2942 0%, #1d63ed 60%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .brand-gradient-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 55%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Keep anchor targets clear of sticky top bar and iPhone notch / Dynamic Island */
+.section-anchor {
+  scroll-margin-top: calc(5.25rem + env(safe-area-inset-top));
+}
+
+/* Comfortable touch targets for single-hand mobile ergonomics */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Clean scrollbars for TOC and responsive horizontal tables */
+.clean-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark .clean-scroll::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
+
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
